@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.8 · 2026-12-12
+**Revision** 0.9 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -486,7 +486,7 @@ Check off each item when its acceptance criteria pass and link to the tests or o
   - [x] 1.1.4 — Provide a [documented npm build script](README.md#build-and-run-the-cli) that compiles JavaScript without deploying it. Verified that a fresh build produced an executable matching the source CLI's output. An intentional type error caused the build to exit with code 1 without emitting a new executable.
 - [ ] **1.2 — Development tooling**
   - [x] 1.2.1 — Configure [Jest](jest.config.js) and run a [TypeScript CLI test](tests/cli.test.ts). Verified that `npm run test` passed and that an intentional output mismatch in an isolated copy caused exit code 1. The production build excluded tests.
-  - [ ] 1.2.2 — Configure ESLint to check the source and tests.
+  - [x] 1.2.2 — Configure [ESLint](eslint.config.js) to check source, tests and configuration files. Verified that `npm run lint` passed, ignored `dist/` and `coverage/`, and exited with code 1 for intentional errors in isolated source and test fixtures.
   - [ ] 1.2.3 — Configure Prettier to check formatting without rewriting files.
   - [ ] 1.2.4 — Configure static type checking with `tsc --noEmit`.
 - [ ] **1.3 — CLI foundation**
@@ -565,3 +565,4 @@ This register summarizes the open questions in the preceding sections. Proposed 
 | 2026-12-12 | 0.6 | Added the Jest workflow and verified the first TypeScript CLI test. |
 | 2026-12-12 | 0.7 | Documented temporary npm overrides for `glob` and `minimatch` and criteria for removing them in section 7. |
 | 2026-12-12 | 0.8 | Adopted TypeScript 6 temporarily for ESLint compatibility and recorded the TypeScript 7 migration criteria in section 7. |
+| 2026-12-12 | 0.9 | Added ESLint checks for source, tests and configuration files. |

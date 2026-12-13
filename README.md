@@ -13,9 +13,10 @@ npm ci
 node src/cli.ts
 ```
 
-### Tests
+### Lint and test
 
-Run `npm run test` against the TypeScript source without building first. Jest prints coverage to the console only.
+- `npm run lint` checks source, tests and configuration files. Warnings fail the check.
+- `npm run test` runs Jest directly against TypeScript and prints coverage to the console only.
 
 ### Build and run the CLI
 
