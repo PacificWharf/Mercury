@@ -1,33 +1,33 @@
 {
-  "name": "mercury-gateway",
-  "version": "0.1.0",
-  "description": "An open-source Linux-based router, firewall, and network management platform designed for security, simplicity, and local ownership.",
-  "license": "MIT",
-  "type": "module",
-  "bin": {
-    "mercury": "dist/cli.js"
-  },
-  "scripts": {
-    "build": "tsc && chmod +x dist/cli.js",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "eslint . --max-warnings=0",
-    "lint:fix": "eslint . --fix --max-warnings=0",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@jest/globals": "^30.5.2",
-    "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "jest": "^30.5.2",
-    "prettier": "^3.10.2",
-    "prettier-plugin-sh": "^0.20.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
-  },
-  "overrides": {
-    "glob": "^15.0.3",
-    "minimatch": "^11.0.13"
-  }
+    "name": "mercury-gateway",
+    "version": "0.1.0",
+    "description": "An open-source Linux-based router, firewall, and network management platform designed for security, simplicity, and local ownership.",
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "mercury": "dist/cli.js"
+    },
+    "scripts": {
+        "build": "tsc && chmod +x dist/cli.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint . --max-warnings=0",
+        "lint:fix": "eslint . --fix --max-warnings=0",
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@jest/globals": "^30.5.2",
+        "@types/node": "^26.6.12",
+        "eslint": "^10.17.0",
+        "jest": "^30.5.2",
+        "prettier": "^3.10.2",
+        "prettier-plugin-sh": "^0.20.2",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.75.0"
+    },
+    "overrides": {
+        "glob": "^15.0.3",
+        "minimatch": "^11.0.13"
+    }
 }

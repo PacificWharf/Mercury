@@ -1,8 +1,10 @@
 # Mercury
 
-An open-source Linux-based router, firewall, and network management platform designed for security, simplicity, and local ownership.
+An open-source Linux-based router, firewall, and network management platform designed for security,
+simplicity, and local ownership.
 
-Mercury is in early development. The current CLI is a scaffold. See the [project specification](PROJECT.md) for the architecture and roadmap.
+Mercury is in early development. The current CLI is a scaffold. See the
+[project specification](PROJECT.md) for the architecture and roadmap.
 
 ## Development
 
