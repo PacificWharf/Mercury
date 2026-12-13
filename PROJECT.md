@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.11 · 2026-12-12
+**Revision** 0.12 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -811,7 +811,7 @@ prerequisites without elevated privileges, a running management service or a dat
           compiles JavaScript without deploying it. Verified that a fresh build produced an
           executable matching the source CLI's output. An intentional type error caused the build to
           exit with code 1 without emitting a new executable.
-- [ ] **1.2 — Development tooling**
+- [x] **1.2 — Development tooling**
     - [x] 1.2.1 — Configure [Jest](jest.config.js) and run a
           [TypeScript CLI test](tests/cli.test.ts). Verified that `npm run test` passed and that an
           intentional output mismatch in an isolated copy caused exit code 1. The production build
@@ -823,7 +823,9 @@ prerequisites without elevated privileges, a running management service or a dat
           files. Verified that `npm run format:check` detected formatting differences without
           changing files. In an isolated copy, `npm run format` corrected formatting and preserved
           [excluded files](.prettierignore).
-    - [ ] 1.2.4 — Configure static type checking with `tsc --noEmit`.
+    - [x] 1.2.4 — Configure [static type checking](tsconfig.typecheck.json) with `noEmit`. Verified
+          that `npm run typecheck` caught intentional errors in separate source and test fixtures
+          without writing JavaScript. A clean build emitted only `dist/cli.js`.
 - [ ] **1.3 — CLI foundation**
     - [ ] 1.3.1 — Parse commands and report invalid arguments with a diagnostic and nonzero exit
           code.
@@ -933,3 +935,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-12 | 0.9      | Added ESLint checks for source, tests and configuration files.                                                              |
 | 2026-12-12 | 0.10     | Added separate formatting checks and write commands for source, configuration and Markdown.                                 |
 | 2026-12-12 | 0.11     | Adopted TSDoc conventions and integrated documentation, Jest and Prettier checks into ESLint.                               |
+| 2026-12-12 | 0.12     | Completed development tooling with a separate type check for source and tests.                                              |

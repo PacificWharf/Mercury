@@ -15,12 +15,13 @@ npm ci
 node src/cli.ts
 ```
 
-### Formatting, linting and tests
+### Development checks
 
 - `npm run format:check` checks formatting, including Markdown. `npm run format` applies changes.
 - `npm run lint:fix` applies automatic ESLint fixes.
 - `npm run lint` checks code, Jest tests, TSDoc comments and Prettier formatting. Warnings fail the
   check.
+- `npm run typecheck` checks TypeScript in `src/` and `tests/` without emitting JavaScript.
 - `npm run test` runs Jest directly against TypeScript and prints coverage to the console only.
 
 ### Build and run the CLI
