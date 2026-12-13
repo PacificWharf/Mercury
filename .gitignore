@@ -161,6 +161,9 @@ vite.config.ts.timestamp-*
 /DEVELOPMENT.md
 /DEPLOYMENT.md
 
+# Local Codex attachments
+/.codex-attachments/
+
 # Local configuration and credentials
 .env
 .env.*

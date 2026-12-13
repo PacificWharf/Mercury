@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.2 · 2026-12-12
+**Revision** 0.4 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -447,6 +447,41 @@ Use the reference platform and tools in section 3.1. Check types, linting, forma
 
 Backup/recovery primitives and security design must be addressed early where other phases depend on them; phase ordering does not authorize postponing essential safety mechanisms. IPv6 is part of the initial product, not a later optional retrofit. Tailscale integration is required for the initial product, although optional to enable. Switch/AP integration scope is capability-dependent, not a promise of universal hardware support.
 
+### Milestone tracking
+
+Group milestones by roadmap phase. Use permanent identifiers for milestones (`1`), tasks (`1.2`) and subtasks (`1.2.1`). Keep identifiers when reordering work and never reuse them. Reference them in commit messages where useful, for example `feat(1.3.2): implement mercury help command`.
+
+Check off each item when its acceptance criteria pass and link to the tests or other public evidence. A milestone can cover part of a phase.
+
+#### Milestone 1 — Project foundation
+
+**Phase 1** — A contributor can build Mercury, run the quality checks and inspect local prerequisites without elevated privileges, a running management service or a database.
+
+- [ ] **1.1 — Project scaffolding**
+  - [ ] 1.1.1 — Initialize the `mercury-gateway` npm package and define the `mercury` executable.
+  - [ ] 1.1.2 — Configure ES modules and verify direct TypeScript execution under Node.js 26.x.
+  - [ ] 1.1.3 — Establish separate directories for source, tests and build output.
+  - [ ] 1.1.4 — Provide a documented npm build script that compiles JavaScript without deploying it.
+- [ ] **1.2 — Development tooling**
+  - [ ] 1.2.1 — Configure Jest and run a TypeScript test.
+  - [ ] 1.2.2 — Configure ESLint to check the source and tests.
+  - [ ] 1.2.3 — Configure Prettier to check formatting without rewriting files.
+  - [ ] 1.2.4 — Configure static type checking with `tsc --noEmit`.
+- [ ] **1.3 — CLI foundation**
+  - [ ] 1.3.1 — Parse commands and report invalid arguments with a diagnostic and nonzero exit code.
+  - [ ] 1.3.2 — Implement `mercury help` to list available commands.
+  - [ ] 1.3.3 — Implement `mercury version` to report the package version.
+  - [ ] 1.3.4 — Compare stdout, stderr and exit codes for help, version and an invalid command across the TypeScript entry point and packaged JavaScript executable.
+- [ ] **1.4 — Environment checks**
+  - [ ] 1.4.1 — Define and document the initial prerequisites and how to detect each one.
+  - [ ] 1.4.2 — Implement `mercury check` to inspect local capabilities without changing system state.
+  - [ ] 1.4.3 — Verify that `mercury check --json` produces parseable JSON on stdout and sends diagnostics to stderr.
+  - [ ] 1.4.4 — Use fixtures for available, missing and inaccessible prerequisites. Verify repeatable results, JSON output and meaningful exit codes in both execution modes.
+
+**Completion check** — From a clean development setup, run the four separately documented npm scripts for testing, linting, formatting checks and type checking. Build the package, verify that it excludes private files and credentials, and exercise all three commands from the packaged executable.
+
+Structured audits remain part of phase 1. Express, MySQL integration and privileged network operations are outside this milestone.
+
 ### Acceptance scenarios to carry into tests
 
 - Discover and persist physical/virtual interface identities; missing/replaced NIC does not get silently remapped.
@@ -502,3 +537,5 @@ This register summarizes the open questions in the preceding sections. Proposed 
 |---|---|---|
 | 2026-12-11 | 0.1 | Defined the sixteen functional areas, architecture, CLI and audit contracts, and preliminary roadmap. |
 | 2026-12-12 | 0.2 | Prepared the public specification, generalized deployment examples and documented hardware evaluation and isolated testing. |
+| 2026-12-12 | 0.3 | Added the draft phase 1 checklist for project tooling and the first three CLI commands. |
+| 2026-12-12 | 0.4 | Assigned permanent task and subtask identifiers to Milestone 1. |
