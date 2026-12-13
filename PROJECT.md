@@ -423,6 +423,12 @@ Measure sustained forwarding in both directions across representative packet siz
 
 Use the reference platform and tools in section 3.1. Check types, linting, formatting and automated tests separately. Exercise both native TypeScript execution and the compiled CLI. Use synthetic data, disposable database fixtures and simulated system services for routine tests. Keep privileged integration tests separate from the default suite.
 
+### Project directories
+
+- [`src/`](src/) holds TypeScript application code, including the CLI entry point at `src/cli.ts`.
+- [`tests/`](tests/) mirrors the source layout for Jest tests. For example, the test for `src/cli.ts` will live at `tests/cli.test.ts`. Remove the empty `.gitkeep` placeholder when the first test lands.
+- `dist/` holds JavaScript build output. Git ignores this directory, so a fresh clone omits it. The build planned for task 1.1.4 will generate `dist/cli.js`.
+
 ### Isolated network tests
 
 - Provide a simulated WAN and separate LAN and guest segments. Attach test clients only to their intended segments. Use the production interface discovery and role assignment logic with no fixed interface names or addresses.
@@ -460,7 +466,7 @@ Check off each item when its acceptance criteria pass and link to the tests or o
 - [ ] **1.1 — Project scaffolding**
   - [x] 1.1.1 — Initialize the [`mercury-gateway` npm package](package.json) and define the [`mercury` executable](src/cli.ts). Verified that `node src/cli.ts` and the linked `mercury` command both printed `Running Mercury CLI`. The link used a manual copy at `dist/cli.js` pending the build in 1.1.4.
   - [x] 1.1.2 — Configure [ES modules](package.json) and verify direct TypeScript execution under Node.js 26.x. On Node.js 26.15.0, `node src/cli.ts` ran with a temporary `string` annotation and a static import from `node:console`. The test, restored source and linked CLI each printed `Running Mercury CLI` and exited successfully.
-  - [ ] 1.1.3 — Establish separate directories for source, tests and build output.
+  - [x] 1.1.3 — Establish separate [project directories](#project-directories) for source, tests and build output. Verified that Git tracks `src/cli.ts`, can include `tests/.gitkeep` and ignores `dist/cli.js`.
   - [ ] 1.1.4 — Provide a documented npm build script that compiles JavaScript without deploying it.
 - [ ] **1.2 — Development tooling**
   - [ ] 1.2.1 — Configure Jest and run a TypeScript test.
