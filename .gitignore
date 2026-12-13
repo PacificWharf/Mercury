@@ -159,6 +159,7 @@ vite.config.ts.timestamp-*
 # Private development documentation
 /AGENTS.md
 /DEVELOPMENT.md
+/DEPLOYMENT.md
 
 # Local configuration and credentials
 .env
