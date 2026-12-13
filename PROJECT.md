@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.10 · 2026-12-12
+**Revision** 0.11 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -699,6 +699,24 @@ integration tests separate from the default suite.
 - `dist/` holds JavaScript build output. Git ignores this directory. Run
   [`npm run build`](README.md#build-and-run-the-cli) to generate the executable `dist/cli.js`.
 
+### Code and documentation standards
+
+Run `npm run lint` to check source, tests and configuration files. The
+[ESLint configuration](eslint.config.js) uses TypeScript-aware rules, applies Jest rules to tests
+and reports Prettier differences. Warnings fail the check. The CLI entry point may use the console
+directly. Keep `npm run format:check` as a separate check that also covers Markdown.
+
+Use TSDoc conventions in TypeScript source and tests. Document function declarations, classes and
+methods with a summary, `@param name - description` for each parameter and `@returns` for meaningful
+return values. Constructors, arrow functions and function expressions are exempt from the comment
+requirement. Prefer descriptive test names for Jest callbacks.
+
+Keep types in TypeScript signatures. Use `@typeParam` for generics and `@remarks` for details such
+as units, privileges, network side effects and recovery guarantees. Document significant failures
+with `@throws`. The `eslint-plugin-jsdoc` TSDoc preset and project rules enforce comment presence,
+parameter names and descriptions, and flag redundant types. These checks cover a subset of TSDoc
+syntax.
+
 ### TypeScript compiler compatibility
 
 Mercury temporarily uses TypeScript 6 (`^6.0.3`) for compilation and static checks. The version of
@@ -914,3 +932,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-12 | 0.8      | Adopted TypeScript 6 temporarily for ESLint compatibility and recorded the TypeScript 7 migration criteria in section 7.    |
 | 2026-12-12 | 0.9      | Added ESLint checks for source, tests and configuration files.                                                              |
 | 2026-12-12 | 0.10     | Added separate formatting checks and write commands for source, configuration and Markdown.                                 |
+| 2026-12-12 | 0.11     | Adopted TSDoc conventions and integrated documentation, Jest and Prettier checks into ESLint.                               |
