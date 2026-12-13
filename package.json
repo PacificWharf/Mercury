@@ -15,7 +15,7 @@
     "@jest/globals": "^30.5.2",
     "@types/node": "^26.6.12",
     "jest": "^30.5.2",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "glob": "^15.0.3",

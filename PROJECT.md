@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.7 · 2026-12-12
+**Revision** 0.8 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -429,6 +429,14 @@ Use the reference platform and tools in section 3.1. Check types, linting, forma
 - [`tests/`](tests/) mirrors the source layout for Jest tests. Run `npm run test` to execute `*.test.ts` files using ES modules and Node.js type stripping. Jest reports source coverage in the console only. Type checking runs separately.
 - `dist/` holds JavaScript build output. Git ignores this directory. Run [`npm run build`](README.md#build-and-run-the-cli) to generate the executable `dist/cli.js`.
 
+### TypeScript compiler compatibility
+
+Mercury temporarily uses TypeScript 6 (`^6.0.3`) for compilation and static checks. The version of `typescript-eslint` evaluated for task 1.2.2 (8.75.0) supports TypeScript 6.0 but excludes 7.x. Using one compiler avoids a separate lint workspace and an additional dependency override. Node.js 26 continues to run TypeScript source directly.
+
+The isolated ESLint trial passed with TypeScript 6.0.3. In the project, the existing [compiler configuration](tsconfig.json) produced byte-for-byte identical CLI output with 6.0.3 and 7.0.2. Both Jest tests and the source and test type checks passed on 6.0.3.
+
+Revisit TypeScript 7 when a stable `typescript-eslint` release officially supports it as the sole TypeScript installation. Before migrating, verify a clean install, linting, source and test type checks, Jest, compilation and equivalent CLI behavior from source and the release build.
+
 ### Temporary npm overrides
 
 The [root package](package.json) overrides `glob` to `^15.0.3` and `minimatch` to `^11.0.13` across the dependency tree. Jest 30.5.2 and its coverage tooling otherwise resolve older major versions affected by security advisories. The overrides exceed upstream version ranges and can also affect future dependencies.
@@ -556,3 +564,4 @@ This register summarizes the open questions in the preceding sections. Proposed 
 | 2026-12-12 | 0.5 | Completed project scaffolding and documented the source and compiled CLI workflows. |
 | 2026-12-12 | 0.6 | Added the Jest workflow and verified the first TypeScript CLI test. |
 | 2026-12-12 | 0.7 | Documented temporary npm overrides for `glob` and `minimatch` and criteria for removing them in section 7. |
+| 2026-12-12 | 0.8 | Adopted TypeScript 6 temporarily for ESLint compatibility and recorded the TypeScript 7 migration criteria in section 7. |
