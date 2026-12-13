@@ -459,7 +459,7 @@ Check off each item when its acceptance criteria pass and link to the tests or o
 
 - [ ] **1.1 — Project scaffolding**
   - [x] 1.1.1 — Initialize the [`mercury-gateway` npm package](package.json) and define the [`mercury` executable](src/cli.ts). Verified that `node src/cli.ts` and the linked `mercury` command both printed `Running Mercury CLI`. The link used a manual copy at `dist/cli.js` pending the build in 1.1.4.
-  - [ ] 1.1.2 — Configure ES modules and verify direct TypeScript execution under Node.js 26.x.
+  - [x] 1.1.2 — Configure [ES modules](package.json) and verify direct TypeScript execution under Node.js 26.x. On Node.js 26.15.0, `node src/cli.ts` ran with a temporary `string` annotation and a static import from `node:console`. The test, restored source and linked CLI each printed `Running Mercury CLI` and exited successfully.
   - [ ] 1.1.3 — Establish separate directories for source, tests and build output.
   - [ ] 1.1.4 — Provide a documented npm build script that compiles JavaScript without deploying it.
 - [ ] **1.2 — Development tooling**

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "An open-source Linux-based router, firewall, and network management platform designed for security, simplicity, and local ownership.",
   "license": "MIT",
+  "type": "module",
   "bin": {
     "mercury": "dist/cli.js"
   }
