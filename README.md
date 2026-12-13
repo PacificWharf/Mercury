@@ -13,6 +13,10 @@ npm ci
 node src/cli.ts
 ```
 
+### Tests
+
+Run `npm run test` against the TypeScript source without building first. Jest prints coverage to the console only.
+
 ### Build and run the CLI
 
 ```sh

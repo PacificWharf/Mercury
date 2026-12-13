@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.5 · 2026-12-12
+**Revision** 0.7 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -426,8 +426,16 @@ Use the reference platform and tools in section 3.1. Check types, linting, forma
 ### Project directories
 
 - [`src/`](src/) holds TypeScript application code, including the CLI entry point at `src/cli.ts`.
-- [`tests/`](tests/) mirrors the source layout for Jest tests. For example, the test for `src/cli.ts` will live at `tests/cli.test.ts`. Remove the empty `.gitkeep` placeholder when the first test lands.
+- [`tests/`](tests/) mirrors the source layout for Jest tests. Run `npm run test` to execute `*.test.ts` files using ES modules and Node.js type stripping. Jest reports source coverage in the console only. Type checking runs separately.
 - `dist/` holds JavaScript build output. Git ignores this directory. Run [`npm run build`](README.md#build-and-run-the-cli) to generate the executable `dist/cli.js`.
+
+### Temporary npm overrides
+
+The [root package](package.json) overrides `glob` to `^15.0.3` and `minimatch` to `^11.0.13` across the dependency tree. Jest 30.5.2 and its coverage tooling otherwise resolve older major versions affected by security advisories. The overrides exceed upstream version ranges and can also affect future dependencies.
+
+On Node.js 26.15.0, the locked versions reduced the full npm audit from 18 moderate findings to zero. The production audit remained clean. Verification covered nested test discovery, coverage of untested files, intentional test failure, type checking and an unchanged compiled CLI.
+
+Revisit the overrides when updating Jest or its coverage tooling. Test removal of each override in an isolated install. Remove it when upstream ranges resolve patched versions and the audit, test and build checks still pass.
 
 ### Isolated network tests
 
@@ -466,10 +474,10 @@ Check off each item when its acceptance criteria pass and link to the tests or o
 - [x] **1.1 — Project scaffolding**
   - [x] 1.1.1 — Initialize the [`mercury-gateway` npm package](package.json) and define the [`mercury` executable](src/cli.ts). Verified that `node src/cli.ts` and the linked `mercury` command both printed `Running Mercury CLI`.
   - [x] 1.1.2 — Configure [ES modules](package.json) and verify direct TypeScript execution under Node.js 26.x. On Node.js 26.15.0, `node src/cli.ts` ran with a temporary `string` annotation and a static import from `node:console`. The test, restored source and linked CLI each printed `Running Mercury CLI` and exited successfully.
-  - [x] 1.1.3 — Establish separate [project directories](#project-directories) for source, tests and build output. Git tracks `src/cli.ts` and `tests/.gitkeep` and ignores `dist/cli.js`.
+  - [x] 1.1.3 — Establish separate [project directories](#project-directories) for source, tests and build output. Git tracks source and tests and ignores `dist/`.
   - [x] 1.1.4 — Provide a [documented npm build script](README.md#build-and-run-the-cli) that compiles JavaScript without deploying it. Verified that a fresh build produced an executable matching the source CLI's output. An intentional type error caused the build to exit with code 1 without emitting a new executable.
 - [ ] **1.2 — Development tooling**
-  - [ ] 1.2.1 — Configure Jest and run a TypeScript test.
+  - [x] 1.2.1 — Configure [Jest](jest.config.js) and run a [TypeScript CLI test](tests/cli.test.ts). Verified that `npm run test` passed and that an intentional output mismatch in an isolated copy caused exit code 1. The production build excluded tests.
   - [ ] 1.2.2 — Configure ESLint to check the source and tests.
   - [ ] 1.2.3 — Configure Prettier to check formatting without rewriting files.
   - [ ] 1.2.4 — Configure static type checking with `tsc --noEmit`.
@@ -546,3 +554,5 @@ This register summarizes the open questions in the preceding sections. Proposed 
 | 2026-12-12 | 0.3 | Added the draft phase 1 checklist for project tooling and the first three CLI commands. |
 | 2026-12-12 | 0.4 | Assigned permanent task and subtask identifiers to Milestone 1. |
 | 2026-12-12 | 0.5 | Completed project scaffolding and documented the source and compiled CLI workflows. |
+| 2026-12-12 | 0.6 | Added the Jest workflow and verified the first TypeScript CLI test. |
+| 2026-12-12 | 0.7 | Documented temporary npm overrides for `glob` and `minimatch` and criteria for removing them in section 7. |
