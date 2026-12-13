@@ -3,8 +3,17 @@
 An open-source Linux-based router, firewall, and network management platform designed for security,
 simplicity, and local ownership.
 
-Mercury is in early development. The current CLI is a scaffold. See the
-[project specification](PROJECT.md) for the architecture and roadmap.
+Mercury is in early development. See the [project specification](PROJECT.md) for the architecture
+and roadmap.
+
+## CLI
+
+Running `mercury` without arguments prints usage to stdout and exits with code 0. Commands are
+case-sensitive. Unknown commands, unsupported options and extra arguments produce a diagnostic on
+stderr and exit with code 2.
+
+The parser recognizes `help` (`-h`, `--help`) and `version` (`-v`, `--version`). Both commands
+currently report that they are unimplemented and exit with code 1.
 
 ## Development
 

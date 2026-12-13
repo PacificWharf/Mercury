@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.12 · 2026-12-12
+**Revision** 0.13 · 2026-12-13
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -564,6 +564,12 @@ the CLI is not an independent rescue operating system.
 
 ### 5.1 Command surface
 
+**DECIDED:** Running `mercury` without arguments prints usage to stdout and exits with code 0.
+Command names are case-sensitive and must be spelled in full. The standalone aliases `-h` and
+`--help` select `help`, and `-v` and `--version` select `version`. Reject unknown commands,
+unsupported options and unexpected arguments with a diagnostic on stderr, empty stdout and exit
+code 2.
+
 **DECIDED:** Provide commands for dependency/environment checks, installation/setup, service
 lifecycle, health/audit, repair, updates, backup/restore, validation, rollback, logs, version and
 help. Exact subcommands, option combinations, and output fields may be refined within the approved
@@ -615,7 +621,7 @@ specified. Avoid secret values in command-line arguments and logs.
 
 **DECIDED:** Machine-readable output goes to stdout; diagnostics go to stderr. Preserve meaningful
 process exit status in interactive and automated execution. Use stable codes and document them. The
-table below gives the proposed mapping.
+table below gives the proposed mapping, with codes 0 and 2 adopted as described in section 5.1.
 
 | Code | Meaning                            |
 | ---: | ---------------------------------- |
@@ -827,8 +833,9 @@ prerequisites without elevated privileges, a running management service or a dat
           that `npm run typecheck` caught intentional errors in separate source and test fixtures
           without writing JavaScript. A clean build emitted only `dist/cli.js`.
 - [ ] **1.3 — CLI foundation**
-    - [ ] 1.3.1 — Parse commands and report invalid arguments with a diagnostic and nonzero exit
-          code.
+    - [x] 1.3.1 — [Parse commands](src/cli/parse.ts) and report invalid arguments. Verified
+          [command and alias recognition](tests/cli/parse.test.ts) and
+          [CLI output and exit codes](tests/cli.test.ts).
     - [ ] 1.3.2 — Implement `mercury help` to list available commands.
     - [ ] 1.3.3 — Implement `mercury version` to report the package version.
     - [ ] 1.3.4 — Compare stdout, stderr and exit codes for help, version and an invalid command
@@ -936,3 +943,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-12 | 0.10     | Added separate formatting checks and write commands for source, configuration and Markdown.                                 |
 | 2026-12-12 | 0.11     | Adopted TSDoc conventions and integrated documentation, Jest and Prettier checks into ESLint.                               |
 | 2026-12-12 | 0.12     | Completed development tooling with a separate type check for source and tests.                                              |
+| 2026-12-13 | 0.13     | Defined CLI usage, aliases and invalid argument handling in section 5.1.                                                    |
