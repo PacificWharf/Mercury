@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.4 · 2026-12-12
+**Revision** 0.5 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -427,7 +427,7 @@ Use the reference platform and tools in section 3.1. Check types, linting, forma
 
 - [`src/`](src/) holds TypeScript application code, including the CLI entry point at `src/cli.ts`.
 - [`tests/`](tests/) mirrors the source layout for Jest tests. For example, the test for `src/cli.ts` will live at `tests/cli.test.ts`. Remove the empty `.gitkeep` placeholder when the first test lands.
-- `dist/` holds JavaScript build output. Git ignores this directory, so a fresh clone omits it. The build planned for task 1.1.4 will generate `dist/cli.js`.
+- `dist/` holds JavaScript build output. Git ignores this directory. Run [`npm run build`](README.md#build-and-run-the-cli) to generate the executable `dist/cli.js`.
 
 ### Isolated network tests
 
@@ -463,11 +463,11 @@ Check off each item when its acceptance criteria pass and link to the tests or o
 
 **Phase 1** — A contributor can build Mercury, run the quality checks and inspect local prerequisites without elevated privileges, a running management service or a database.
 
-- [ ] **1.1 — Project scaffolding**
-  - [x] 1.1.1 — Initialize the [`mercury-gateway` npm package](package.json) and define the [`mercury` executable](src/cli.ts). Verified that `node src/cli.ts` and the linked `mercury` command both printed `Running Mercury CLI`. The link used a manual copy at `dist/cli.js` pending the build in 1.1.4.
+- [x] **1.1 — Project scaffolding**
+  - [x] 1.1.1 — Initialize the [`mercury-gateway` npm package](package.json) and define the [`mercury` executable](src/cli.ts). Verified that `node src/cli.ts` and the linked `mercury` command both printed `Running Mercury CLI`.
   - [x] 1.1.2 — Configure [ES modules](package.json) and verify direct TypeScript execution under Node.js 26.x. On Node.js 26.15.0, `node src/cli.ts` ran with a temporary `string` annotation and a static import from `node:console`. The test, restored source and linked CLI each printed `Running Mercury CLI` and exited successfully.
-  - [x] 1.1.3 — Establish separate [project directories](#project-directories) for source, tests and build output. Verified that Git tracks `src/cli.ts`, can include `tests/.gitkeep` and ignores `dist/cli.js`.
-  - [ ] 1.1.4 — Provide a documented npm build script that compiles JavaScript without deploying it.
+  - [x] 1.1.3 — Establish separate [project directories](#project-directories) for source, tests and build output. Git tracks `src/cli.ts` and `tests/.gitkeep` and ignores `dist/cli.js`.
+  - [x] 1.1.4 — Provide a [documented npm build script](README.md#build-and-run-the-cli) that compiles JavaScript without deploying it. Verified that a fresh build produced an executable matching the source CLI's output. An intentional type error caused the build to exit with code 1 without emitting a new executable.
 - [ ] **1.2 — Development tooling**
   - [ ] 1.2.1 — Configure Jest and run a TypeScript test.
   - [ ] 1.2.2 — Configure ESLint to check the source and tests.
@@ -545,3 +545,4 @@ This register summarizes the open questions in the preceding sections. Proposed 
 | 2026-12-12 | 0.2 | Prepared the public specification, generalized deployment examples and documented hardware evaluation and isolated testing. |
 | 2026-12-12 | 0.3 | Added the draft phase 1 checklist for project tooling and the first three CLI commands. |
 | 2026-12-12 | 0.4 | Assigned permanent task and subtask identifiers to Milestone 1. |
+| 2026-12-12 | 0.5 | Completed project scaffolding and documented the source and compiled CLI workflows. |
