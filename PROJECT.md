@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.9 · 2026-12-12
+**Revision** 0.10 · 2026-12-12
 
 > Mercury is in early development. This document describes the intended architecture, requirements and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the [README](README.md) for the project overview and current capabilities as they become available.
 
@@ -487,7 +487,7 @@ Check off each item when its acceptance criteria pass and link to the tests or o
 - [ ] **1.2 — Development tooling**
   - [x] 1.2.1 — Configure [Jest](jest.config.js) and run a [TypeScript CLI test](tests/cli.test.ts). Verified that `npm run test` passed and that an intentional output mismatch in an isolated copy caused exit code 1. The production build excluded tests.
   - [x] 1.2.2 — Configure [ESLint](eslint.config.js) to check source, tests and configuration files. Verified that `npm run lint` passed, ignored `dist/` and `coverage/`, and exited with code 1 for intentional errors in isolated source and test fixtures.
-  - [ ] 1.2.3 — Configure Prettier to check formatting without rewriting files.
+  - [x] 1.2.3 — Configure [Prettier](.prettierrc.json) to check formatting without rewriting files. Verified that `npm run format:check` detected formatting differences without changing files. In an isolated copy, `npm run format` corrected formatting and preserved [excluded files](.prettierignore).
   - [ ] 1.2.4 — Configure static type checking with `tsc --noEmit`.
 - [ ] **1.3 — CLI foundation**
   - [ ] 1.3.1 — Parse commands and report invalid arguments with a diagnostic and nonzero exit code.
@@ -566,3 +566,4 @@ This register summarizes the open questions in the preceding sections. Proposed 
 | 2026-12-12 | 0.7 | Documented temporary npm overrides for `glob` and `minimatch` and criteria for removing them in section 7. |
 | 2026-12-12 | 0.8 | Adopted TypeScript 6 temporarily for ESLint compatibility and recorded the TypeScript 7 migration criteria in section 7. |
 | 2026-12-12 | 0.9 | Added ESLint checks for source, tests and configuration files. |
+| 2026-12-12 | 0.10 | Added separate formatting checks and write commands for source, configuration and Markdown. |
