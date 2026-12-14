@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.13 · 2026-12-13
+**Revision** 0.14 · 2026-12-13
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -564,11 +564,14 @@ the CLI is not an independent rescue operating system.
 
 ### 5.1 Command surface
 
-**DECIDED:** Running `mercury` without arguments prints usage to stdout and exits with code 0.
-Command names are case-sensitive and must be spelled in full. The standalone aliases `-h` and
-`--help` select `help`, and `-v` and `--version` select `version`. Reject unknown commands,
-unsupported options and unexpected arguments with a diagnostic on stderr, empty stdout and exit
-code 2.
+**DECIDED:** Running `mercury` without arguments or requesting general help lists every implemented
+command with its aliases. `mercury help <command>` describes that command's usage and applicable
+options without executing it. For example, `mercury help check` will describe `check` once
+available. Successful help requests print to stdout and exit with code 0. Unknown topics produce a
+diagnostic on stderr and exit with code 2. Command names are case-sensitive and must be spelled in
+full. The standalone alias `-h` selects `help`, and `-v` and `--version` select `version`. Reject
+unknown commands, unsupported options and unexpected arguments with a diagnostic and brief usage on
+stderr, empty stdout and exit code 2.
 
 **DECIDED:** Provide commands for dependency/environment checks, installation/setup, service
 lifecycle, health/audit, repair, updates, backup/restore, validation, rollback, logs, version and
@@ -836,8 +839,12 @@ prerequisites without elevated privileges, a running management service or a dat
     - [x] 1.3.1 — [Parse commands](src/cli/parse.ts) and report invalid arguments. Verified
           [command and alias recognition](tests/cli/parse.test.ts) and
           [CLI output and exit codes](tests/cli.test.ts).
-    - [ ] 1.3.2 — Implement `mercury help` to list available commands.
-    - [ ] 1.3.3 — Implement `mercury version` to report the package version.
+    - [x] 1.3.2 — Implement [`mercury help`](src/cli/commands/help.ts) and `mercury help <command>`.
+          Verified [help text](tests/cli/commands/help.test.ts) and
+          [CLI behavior](tests/cli.test.ts) for aliases, invocation without arguments, command
+          details and unknown topics.
+    - [ ] 1.3.3 — Implement `mercury version` and include the same package version in the help
+          header.
     - [ ] 1.3.4 — Compare stdout, stderr and exit codes for help, version and an invalid command
           across the TypeScript entry point and packaged JavaScript executable.
 - [ ] **1.4 — Environment checks**
@@ -944,3 +951,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-12 | 0.11     | Adopted TSDoc conventions and integrated documentation, Jest and Prettier checks into ESLint.                               |
 | 2026-12-12 | 0.12     | Completed development tooling with a separate type check for source and tests.                                              |
 | 2026-12-13 | 0.13     | Defined CLI usage, aliases and invalid argument handling in section 5.1.                                                    |
+| 2026-12-13 | 0.14     | Added full CLI help as the default action and scheduled the header version for task 1.3.3.                                  |

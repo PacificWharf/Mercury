@@ -1,11 +1,25 @@
 import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, jest, test } from '@jest/globals'
+import { getCommandHelp, getHelp } from '../src/cli/commands/help.ts'
 
 const usage = 'Usage: mercury <command> [options]'
+const cli = fileURLToPath(new URL('../src/cli.ts', import.meta.url))
 
 describe('Mercury CLI', () => {
     test.each([
-        { args: [], status: 0, stdout: `${usage}\n`, stderr: '' },
+        ...[[], ['help'], ['-h']].map((args) => ({
+            args,
+            status: 0,
+            stdout: `${getHelp()}\n`,
+            stderr: ''
+        })),
+        {
+            args: ['--help'],
+            status: 2,
+            stdout: '',
+            stderr: `mercury: unknown option '--help'\n\n${usage}\n`
+        },
         {
             args: ['banana'],
             status: 2,
@@ -31,10 +45,22 @@ describe('Mercury CLI', () => {
             stderr: `mercury: unknown option '--banana' for command 'version'\n\n${usage}\n`
         },
         {
-            args: ['-h'],
-            status: 1,
+            args: ['help', 'help'],
+            status: 0,
+            stdout: `${getCommandHelp('help')}\n`,
+            stderr: ''
+        },
+        {
+            args: ['help', 'unknown'],
+            status: 2,
             stdout: '',
-            stderr: "mercury: command 'help' is not yet implemented\n"
+            stderr: "mercury: unknown help topic\n\nRun 'mercury help' to list available commands.\n"
+        },
+        {
+            args: ['help', 'help', 'extra'],
+            status: 2,
+            stdout: '',
+            stderr: `mercury: unexpected argument for command 'help'\n\n${usage}\n`
         },
         {
             args: ['--version'],
@@ -43,7 +69,10 @@ describe('Mercury CLI', () => {
             stderr: "mercury: command 'version' is not yet implemented\n"
         }
     ])('routes output and exits with $status for $args', ({ args, status, stdout, stderr }) => {
-        const result = spawnSync(process.execPath, ['src/cli.ts', ...args], { encoding: 'utf8' })
+        const result = spawnSync(process.execPath, [cli, ...args], {
+            cwd: import.meta.dirname,
+            encoding: 'utf8'
+        })
         expect(result.error).toBeUndefined()
         expect(result.status).toBe(status)
         expect(result.stdout).toBe(stdout)
@@ -52,7 +81,9 @@ describe('Mercury CLI', () => {
 
     test.each([
         { args: [], status: 0, stream: 'log' },
-        { args: ['help'], status: 1, stream: 'error' },
+        { args: ['help', 'help'], status: 0, stream: 'log' },
+        { args: ['help', 'unknown'], status: 2, stream: 'error' },
+        { args: ['version'], status: 1, stream: 'error' },
         { args: ['unknown'], status: 2, stream: 'error' }
     ] as const)('dispatches $args in process', async ({ args, status, stream }) => {
         jest.replaceProperty(process, 'argv', [process.execPath, 'src/cli.ts', ...args])

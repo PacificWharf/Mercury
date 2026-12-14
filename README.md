@@ -8,12 +8,13 @@ and roadmap.
 
 ## CLI
 
-Running `mercury` without arguments prints usage to stdout and exits with code 0. Commands are
-case-sensitive. Unknown commands, unsupported options and extra arguments produce a diagnostic on
-stderr and exit with code 2.
+`mercury`, `mercury help` and `mercury -h` list available commands and their aliases. Use
+`mercury help <command>` for details without running the command. Try `mercury help help`.
+Successful help requests print to stdout and exit with code 0.
 
-The parser recognizes `help` (`-h`, `--help`) and `version` (`-v`, `--version`). Both commands
-currently report that they are unimplemented and exit with code 1.
+Commands are case-sensitive. Unknown commands, unsupported options and extra arguments produce a
+diagnostic and brief usage on stderr and exit with code 2. The parser recognizes `version` (`-v`,
+`--version`), which currently reports that it is unimplemented and exits with code 1.
 
 ## Development
 

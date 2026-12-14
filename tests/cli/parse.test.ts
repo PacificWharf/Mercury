@@ -2,19 +2,22 @@ import { describe, expect, test } from '@jest/globals'
 import { parseCommand } from '../../src/cli/parse.ts'
 
 describe('parseCommand', () => {
-    test('requests usage when no arguments are supplied', () => {
-        expect(parseCommand([])).toBe('usage')
+    test('requests help when no arguments are supplied', () => {
+        expect(parseCommand([])).toEqual({ command: 'help' })
     })
 
     test.each([
         ['help', 'help'],
-        ['--help', 'help'],
         ['-h', 'help'],
         ['version', 'version'],
         ['--version', 'version'],
         ['-v', 'version']
     ])('recognizes %s as %s', (argument, command) => {
-        expect(parseCommand([argument])).toBe(command)
+        expect(parseCommand([argument])).toEqual({ command })
+    })
+
+    test('parses the topic without dispatching it', () => {
+        expect(parseCommand(['help', 'check'])).toEqual({ command: 'help', topic: 'check' })
     })
 
     test.each([
@@ -22,6 +25,7 @@ describe('parseCommand', () => {
         ['ver'],
         ['--ver'],
         ['--h'],
+        ['--help'],
         ['-V'],
         ['-'],
         ['--'],
@@ -31,12 +35,13 @@ describe('parseCommand', () => {
         ['-hv'],
         ['-hh'],
         ['-help'],
-        ['help', 'version'],
+        ['help', 'help', 'extra'],
         ['version', '--'],
         ['--help', '--help'],
         ['--version', '-h'],
         ['version', '--json'],
-        ['help', 'extra']
+        ['-h', 'help'],
+        ['help', '--help']
     ])('rejects invalid invocation %# (%s)', (...args) => {
         expect(parseCommand(args)).toEqual({ error: expect.any(String) })
     })
@@ -45,7 +50,7 @@ describe('parseCommand', () => {
         expect(parseCommand(['--unknown=private'])).toEqual({ error: "unknown option '--unknown'" })
         expect(parseCommand(['bad\ncommand'])).toEqual({ error: 'unknown command' })
         expect(parseCommand(['--help=private'])).toEqual({
-            error: "option '--help' does not take a value"
+            error: "unknown option '--help'"
         })
     })
 })

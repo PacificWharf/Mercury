@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 
-type Request = 'usage' | 'help' | 'version' | { error: string }
+type Request = { command: 'help'; topic?: string } | { command: 'version' } | { error: string }
 
 /**
  * Includes short, ordinary command names in diagnostics without echoing arbitrary input.
@@ -13,7 +13,7 @@ function label(name: string): string {
 }
 
 /**
- * Recognizes a single command or standalone alias without performing any operation.
+ * Parses a command and optional help topic, or a standalone alias.
  *
  * @param args - Arguments following the executable name.
  * @returns The requested action or a diagnostic for invalid input.
@@ -26,30 +26,39 @@ export function parseCommand(args: string[]): Request {
         strict: false,
         allowPositionals: true,
         options: {
-            help: { type: 'boolean', short: 'h' },
             version: { type: 'boolean', short: 'v' }
         }
     })
     const [first, extra] = tokens
-    if (!first) return 'usage'
+    if (!first) return { command: 'help' }
     if (first.kind === 'option-terminator') return { error: "unexpected argument '--'" }
+
+    if (first.kind === 'option') {
+        if (first.rawName === '-h') {
+            return extra ? { error: "unexpected argument for command 'help'" } : { command: 'help' }
+        }
+        if (first.name !== 'version') return { error: `unknown option${label(first.rawName)}` }
+        if (first.value !== undefined) {
+            return { error: `option '${first.rawName}' does not take a value` }
+        }
+    }
 
     const command = first.kind === 'option' ? first.name : first.value
     if (command !== 'help' && command !== 'version') {
-        const error =
-            first.kind === 'option'
-                ? `unknown option${label(first.rawName)}`
-                : `unknown command${label(command)}`
-        return { error }
-    }
-
-    if (first.kind === 'option' && first.value !== undefined) {
-        return { error: `option '${first.rawName}' does not take a value` }
+        return { error: `unknown command${label(command)}` }
     }
     if (extra?.kind === 'option') {
         return { error: `unknown option${label(extra.rawName)} for command '${command}'` }
     }
+    if (
+        command === 'help' &&
+        first.kind === 'positional' &&
+        extra?.kind === 'positional' &&
+        tokens.length === 2
+    ) {
+        return { command, topic: extra.value }
+    }
     if (extra) return { error: `unexpected argument for command '${command}'` }
 
-    return command
+    return { command }
 }
