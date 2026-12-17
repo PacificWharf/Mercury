@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.15 · 2026-12-16
+**Revision** 0.16 · 2026-12-16
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -708,7 +708,9 @@ integration tests separate from the default suite.
 - [`src/`](src/) holds TypeScript application code, including the CLI entry point at `src/cli.ts`.
 - [`tests/`](tests/) mirrors the source layout for Jest tests. Run `npm run test` to execute
   `*.test.ts` files using ES modules and Node.js type stripping. Jest reports source coverage in the
-  console only. Type checking runs separately.
+  console only. Type checking runs separately. Use `npm run test:cli` to build Mercury and run
+  [CLI integration tests](tests/cli.integration.ts) against the executable declared in
+  [`package.json`](package.json).
 - `dist/` holds JavaScript build output. Git ignores this directory. Run
   [`npm run build`](README.md#build-and-run-the-cli) to generate the executable `dist/cli.js`.
 
@@ -839,7 +841,7 @@ prerequisites without elevated privileges, a running management service or a dat
     - [x] 1.2.4 — Configure [static type checking](tsconfig.typecheck.json) with `noEmit`. Verified
           that `npm run typecheck` caught intentional errors in separate source and test fixtures
           without writing JavaScript. A clean build emitted only `dist/cli.js`.
-- [ ] **1.3 — CLI foundation**
+- [x] **1.3 — CLI foundation**
     - [x] 1.3.1 — [Parse commands](src/cli/parse.ts) and report invalid arguments. Verified
           [command and alias recognition](tests/cli/parse.test.ts) and
           [CLI output and exit codes](tests/cli.test.ts).
@@ -850,8 +852,9 @@ prerequisites without elevated privileges, a running management service or a dat
     - [x] 1.3.3 — Implement [`mercury version`](src/cli.ts) and include the same package version in
           the help header. Verified [version output and aliases](tests/cli.test.ts) and
           [general and version-specific help](tests/cli/commands/help.test.ts).
-    - [ ] 1.3.4 — Compare stdout, stderr and exit codes for help, version and an invalid command
-          across the TypeScript entry point and packaged JavaScript executable.
+    - [x] 1.3.4 — [Compare stdout, stderr and exit codes](tests/cli.integration.ts) across the
+          TypeScript entry point and packaged JavaScript executable. Verified general and
+          command-specific help, version, aliases and an invalid command with `npm run test:cli`.
 - [ ] **1.4 — Environment checks**
     - [ ] 1.4.1 — Define and document the initial prerequisites and how to detect each one.
     - [ ] 1.4.2 — Implement `mercury check` to inspect local capabilities without changing system
@@ -958,3 +961,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-13 | 0.13     | Defined CLI usage, aliases and invalid argument handling in section 5.1.                                                    |
 | 2026-12-13 | 0.14     | Added full CLI help as the default action and scheduled the header version for task 1.3.3.                                  |
 | 2026-12-16 | 0.15     | Added the package version to general help and documented version output and aliases in section 5.1.                         |
+| 2026-12-16 | 0.16     | Completed the CLI foundation with a separate integration test for source and compiled CLI behavior.                         |

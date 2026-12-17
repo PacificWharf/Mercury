@@ -35,6 +35,8 @@ node src/cli.ts
   check.
 - `npm run typecheck` checks TypeScript in `src/` and `tests/` without emitting JavaScript.
 - `npm run test` runs Jest directly against TypeScript and prints coverage to the console only.
+- `npm run test:cli` builds Mercury and compares stdout, stderr and exit codes for the TypeScript
+  entry point and the compiled executable. It runs separately from `npm test`.
 
 ### Build and run the CLI
 
