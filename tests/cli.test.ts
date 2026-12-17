@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, jest, test } from '@jest/globals'
+import manifest from '../package.json' with { type: 'json' }
 import { getCommandHelp, getHelp } from '../src/cli/commands/help.ts'
 
 const usage = 'Usage: mercury <command> [options]'
@@ -11,7 +12,7 @@ describe('Mercury CLI', () => {
         ...[[], ['help'], ['-h']].map((args) => ({
             args,
             status: 0,
-            stdout: `${getHelp()}\n`,
+            stdout: `${getHelp(manifest.version)}\n`,
             stderr: ''
         })),
         {
@@ -63,11 +64,17 @@ describe('Mercury CLI', () => {
             stderr: `mercury: unexpected argument for command 'help'\n\n${usage}\n`
         },
         {
-            args: ['--version'],
-            status: 1,
-            stdout: '',
-            stderr: "mercury: command 'version' is not yet implemented\n"
-        }
+            args: ['help', 'version'],
+            status: 0,
+            stdout: `${getCommandHelp('version')}\n`,
+            stderr: ''
+        },
+        ...['version', '-v', '--version'].map((command) => ({
+            args: [command],
+            status: 0,
+            stdout: `${manifest.version}\n`,
+            stderr: ''
+        }))
     ])('routes output and exits with $status for $args', ({ args, status, stdout, stderr }) => {
         const result = spawnSync(process.execPath, [cli, ...args], {
             cwd: import.meta.dirname,
@@ -83,7 +90,7 @@ describe('Mercury CLI', () => {
         { args: [], status: 0, stream: 'log' },
         { args: ['help', 'help'], status: 0, stream: 'log' },
         { args: ['help', 'unknown'], status: 2, stream: 'error' },
-        { args: ['version'], status: 1, stream: 'error' },
+        { args: ['version'], status: 0, stream: 'log' },
         { args: ['unknown'], status: 2, stream: 'error' }
     ] as const)('dispatches $args in process', async ({ args, status, stream }) => {
         jest.replaceProperty(process, 'argv', [process.execPath, 'src/cli.ts', ...args])

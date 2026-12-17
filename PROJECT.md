@@ -1,6 +1,6 @@
 # Mercury — Project Specification
 
-**Revision** 0.14 · 2026-12-13
+**Revision** 0.15 · 2026-12-16
 
 > Mercury is in early development. This document describes the intended architecture, requirements
 > and proposed roadmap. Features may still be under evaluation or awaiting implementation. See the
@@ -573,6 +573,10 @@ full. The standalone alias `-h` selects `help`, and `-v` and `--version` select 
 unknown commands, unsupported options and unexpected arguments with a diagnostic and brief usage on
 stderr, empty stdout and exit code 2.
 
+**DECIDED:** `mercury version` and its aliases print only the version from
+[`package.json`](package.json) followed by a newline on stdout and exit with code 0. The general
+help header uses the same value so both displays stay in sync across releases.
+
 **DECIDED:** Provide commands for dependency/environment checks, installation/setup, service
 lifecycle, health/audit, repair, updates, backup/restore, validation, rollback, logs, version and
 help. Exact subcommands, option combinations, and output fields may be refined within the approved
@@ -843,8 +847,9 @@ prerequisites without elevated privileges, a running management service or a dat
           Verified [help text](tests/cli/commands/help.test.ts) and
           [CLI behavior](tests/cli.test.ts) for aliases, invocation without arguments, command
           details and unknown topics.
-    - [ ] 1.3.3 — Implement `mercury version` and include the same package version in the help
-          header.
+    - [x] 1.3.3 — Implement [`mercury version`](src/cli.ts) and include the same package version in
+          the help header. Verified [version output and aliases](tests/cli.test.ts) and
+          [general and version-specific help](tests/cli/commands/help.test.ts).
     - [ ] 1.3.4 — Compare stdout, stderr and exit codes for help, version and an invalid command
           across the TypeScript entry point and packaged JavaScript executable.
 - [ ] **1.4 — Environment checks**
@@ -952,3 +957,4 @@ The four classifications in section 1 remain authoritative.
 | 2026-12-12 | 0.12     | Completed development tooling with a separate type check for source and tests.                                              |
 | 2026-12-13 | 0.13     | Defined CLI usage, aliases and invalid argument handling in section 5.1.                                                    |
 | 2026-12-13 | 0.14     | Added full CLI help as the default action and scheduled the header version for task 1.3.3.                                  |
+| 2026-12-16 | 0.15     | Added the package version to general help and documented version output and aliases in section 5.1.                         |

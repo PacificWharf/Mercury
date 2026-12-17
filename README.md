@@ -8,13 +8,15 @@ and roadmap.
 
 ## CLI
 
-`mercury`, `mercury help` and `mercury -h` list available commands and their aliases. Use
-`mercury help <command>` for details without running the command. Try `mercury help help`.
-Successful help requests print to stdout and exit with code 0.
+`mercury`, `mercury help` and `mercury -h` show the package version and list available commands with
+their aliases. Use `mercury help <command>` for details without running the command.
 
-Commands are case-sensitive. Unknown commands, unsupported options and extra arguments produce a
-diagnostic and brief usage on stderr and exit with code 2. The parser recognizes `version` (`-v`,
-`--version`), which currently reports that it is unimplemented and exits with code 1.
+`mercury version`, `mercury -v` and `mercury --version` print only the version from
+[`package.json`](package.json). Run `mercury help version` for usage.
+
+Successful help and version requests print to stdout and exit with code 0. Commands are
+case-sensitive. Unknown commands, unsupported options and extra arguments produce a diagnostic and
+brief usage on stderr and exit with code 2.
 
 ## Development
 

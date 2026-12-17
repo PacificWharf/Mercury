@@ -14,6 +14,17 @@ Specify a command name to see its usage without running it.
 Examples:
     mercury help
     mercury help help`
+    },
+    {
+        name: 'version',
+        aliases: ['-v', '--version'],
+        summary: 'Print the Mercury version',
+        details: `Usage:
+    mercury version
+    mercury -v
+    mercury --version
+
+Print the installed Mercury package version.`
     }
 ]
 
@@ -30,15 +41,16 @@ export function getCommandHelp(name: string): string | undefined {
 /**
  * Lists the available CLI commands and their standalone aliases.
  *
+ * @param version - Mercury package version for the header.
  * @returns Plain text without a trailing newline.
  */
-export function getHelp(): string {
+export function getHelp(version: string): string {
     const rows = commands.map(({ name, aliases, summary }) => {
         const names = [name, ...aliases].join(', ')
         return `    ${names.padEnd(26)}${summary}`
     })
 
-    return `Mercury — Linux router, firewall, and network management
+    return `Mercury ${version} — Linux router, firewall, and network management
 
 Usage:
     ${invocation}
